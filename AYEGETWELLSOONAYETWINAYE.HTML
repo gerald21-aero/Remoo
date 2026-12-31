@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Love for You, Remo ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #ffe4ec, #fff5f8, #fce1ed);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+    color: #a83263;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #c47a98;
+    margin-top: 20px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(38px, 8vw, 58px);
+    color: #d94f86;
+    margin: 12px 0;
+    text-shadow: 2px 3px 12px #f8b8d0;
+}
+
+.heart-wrapper {
+    margin: 10px auto 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+canvas {
+    width: min(75vw, 320px);
+    height: min(75vw, 320px);
+    filter: drop-shadow(0 10px 20px #e88aaf);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+}
+
+.letter {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid #f8c6d9;
+    border-radius: 25px;
+    padding: 30px 22px;
+    margin: 20px auto;
+    box-shadow: 0 12px 35px rgba(205, 100, 145, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+.letter-heading {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    color: #d94f86;
+    margin-bottom: 20px;
+}
+
+#messages {
+    font-size: 15px;
+    line-height: 2;
+    color: #93415f;
+}
+
+.line {
+    margin: 15px 0;
+    opacity: 0;
+    animation: appear 1.2s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hugs {
+    color: #e05289;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.final {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    font-weight: 700;
+    color: #d63378;
+}
+
+.footer {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: #d94f86;
+    margin: 25px 0;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e88aaf;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    color: #e6a2bd;
+    font-size: 18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="subtitle">A little reminder that you're loved</div>
+
+    <h1>A Little Love for You, Remo ❤️</h1>
+
+    <div class="sparkle">✧･ﾟ: *✧･ﾟ:* ♡ *:･ﾟ✧*:･ﾟ✧</div>
+
+    <div class="heart-wrapper">
+        <canvas id="heart" width="600" height="600"></canvas>
+    </div>
+
+    <div class="letter">
+
+        <div class="letter-heading">
+            Hey Remo, ❤️
+        </div>
+
+        <div id="messages"></div>
+
+    </div>
+
+    <div class="footer">
+        With lots of love and warm hugs... 💗
+    </div>
+
+    <div class="sparkle">♡ ✧ ♡ ✧ ♡</div>
+
+</div>
+
+<script>
+
+// DRAW THE PINK HEART
+
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+function drawHeart() {
+
+    ctx.clearRect(0, 0, 600, 600);
+
+    ctx.save();
+    ctx.translate(300, 300);
+    ctx.scale(16, -16);
+
+    ctx.beginPath();
+
+    for (let i = 0; i <= 300; i++) {
+
+        let t = (i / 300) * 2 * Math.PI;
+
+        let x = 16 * Math.sin(t) ** 3;
+
+        let y = 13 * Math.cos(t)
+              - 5 * Math.cos(2*t)
+              - 2 * Math.cos(3*t)
+              - Math.cos(4*t);
+
+        x /= 18;
+        y /= 18;
+
+        if (i === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+    }
+
+    ctx.closePath();
+
+    ctx.fillStyle = "#f58bb3";
+    ctx.fill();
+
+    ctx.restore();
+}
+
+drawHeart();
+
+
+// YOUR ORIGINAL MESSAGE AND TIMING
+
+const messages = [
+
+    { text: "💌 Sending you a little love...", delay: 0 },
+
+    { text: "❤️", delay: 5000 },
+
+    { text: "I know this probably isn't how you imagined", delay: 8000 },
+
+    { text: "spending your New Year's Eve.", delay: 8000 },
+
+    { text: "But I just want you to know that I'm thinking of you", delay: 13000 },
+
+    { text: "and wishing you a speedy and beautiful recovery. 🥺", delay: 18000 },
+
+    { text: "May the coming year bring you better health,", delay: 23000 },
+
+    { text: "happiness, peace, strength and countless reasons to smile.", delay: 28000 },
+
+    { text: "Ik I can't say nor do much right now", delay: 33000 },
+
+    { text: "but I promise Imma keep you in my prayers", delay: 38000 },
+
+    { text: "So for now, imagine these are all coming your way:", delay: 43000 },
+
+    { text: "🤗🤗🤗🤗🤗🤗🤗", delay: 48000, hugs: true },
+
+    { text: "LOTS AND LOTS OF WARM HUGS FROM ME TO YOU! ❤️", delay: 48000, hugs: true },
+
+    { text: "Please keep being strong, get some rest,", delay: 53000 },
+
+    { text: "and remember that you're cared for more than you know.", delay: 58000 },
+
+    { text: "Here's to a new year filled with healing,", delay: 63000 },
+
+    { text: "recovery and beautiful moments. 🥹💗", delay: 68000 },
+
+    { text: "HAPPY NEW YEAR, REMO! 🎆❤️", delay: 73000, final: true },
+
+    { text: "GET WELL SOON! 🫂💕", delay: 73000, final: true }
+
+];
+
+const container = document.getElementById("messages");
+
+messages.forEach(item => {
+
+    setTimeout(() => {
+
+        const line = document.createElement("div");
+
+        line.className = "line";
+
+        if (item.hugs) {
+            line.classList.add("hugs");
+        }
+
+        if (item.final) {
+            line.classList.add("final");
+        }
+
+        line.textContent = item.text;
+
+        container.appendChild(line);
+
+    }, item.delay);
+
+});
+
+
+// FLOATING HEARTS
+
+function createFloatingHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.textContent = ["♡", "♥", "💕", "💗"][Math.floor(Math.random() * 4)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+
+}
+
+setInterval(createFloatingHeart, 700);
+
+</script>
+
+</body>
+</html>
